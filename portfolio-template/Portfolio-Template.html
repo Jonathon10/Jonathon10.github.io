@@ -98,6 +98,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gimg { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .gcap { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 
+/* Project folders */
+.items.folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px 22px; padding-top: 14px; }
+.folder { position: relative; display: flex; flex-direction: column; background: var(--bg); border-radius: 4px 12px 12px 12px; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.folder::before { content: ""; position: absolute; top: -13px; left: 0; width: 42%; height: 16px; background: var(--bg); border-radius: 10px 10px 0 0; }
+a.folder:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28,35,48,.1); }
+.fcover-link { display: block; }
+.fcover { position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px 12px 0 0; display: block; }
+.fempty { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--bg)); color: var(--accent); font-family: var(--head); font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+.fbody { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.ftitle { font-family: var(--body); font-size: 1.02rem; font-weight: 700; }
+.fsum { color: var(--muted); font-size: .9rem; }
+.fopen { align-self: flex-start; margin-top: 8px; text-decoration: none; }
+.back { color: #fff; opacity: .85; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.back:hover { opacity: 1; }
+.items.flinks { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.cta.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 11px 24px; }
+.linkrow { padding: 10px 0; }
+.folder-back { margin-top: 32px; }
+
 /* Button block */
 .btnrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 999px; }
@@ -143,8 +162,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .tag.item-ed { padding-right: 16px; }
 .tag .itemtools { top: -10px; right: -8px; }
 .tag .itemtools .icon:not(.danger) { display: none; }
-.card .itemtools, .gitem .itemtools { top: 8px; right: 8px; opacity: .8; }
-.card.item-ed, .gitem.item-ed { padding-right: 0; }
+.card .itemtools, .gitem .itemtools, .folder .itemtools { top: 8px; right: 8px; opacity: .8; }
+.card.item-ed, .gitem.item-ed, .folder.item-ed { padding-right: 0; }
+.folders > .add-item { align-self: stretch; border-radius: 12px; min-height: 160px; margin: 0; }
 .add-item { align-self: flex-start; margin-top: 12px; background: none; border: 1.5px dashed var(--line); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent); font-weight: 600; font-size: .88rem; border-radius: 999px; padding: 7px 16px; }
 .add-item:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .cards > .add-item, .gallery > .add-item { align-self: stretch; border-radius: 12px; min-height: 120px; margin: 0; }
@@ -232,6 +252,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
   function li(title, detail, date) { return { id: uid(), title: title, detail: detail, date: date }; }
   function blk(type, width, data) { data.id = uid(); data.type = type; data.width = width; return data; }
+  function newFolder(n) {
+    return { id: uid(), title: "Project " + n, summary: "One line about this project", cover: "",
+      aboutHeading: "About this project",
+      body: "Describe the project: what it was, your role, the tools you used, and what you learned.",
+      photosHeading: "Photos", photos: [{ id: uid(), image: "", caption: "Caption" }, { id: uid(), image: "", caption: "Caption" }],
+      linksHeading: "Files & links", links: [{ id: uid(), label: "View project file", url: "" }] };
+  }
 
   function defaultSite() {
     return {
@@ -266,12 +293,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
             li("Volunteer Role — Organization", "Describe your responsibilities and the impact you made.", "Month Year – Month Year")
           ] })
         ] },
-        { id: "projects", title: "Projects", bannerTitle: "My Projects", bannerSub: "", bannerImage: "", blocks: [
-          blk("cards", "full", { heading: "Featured Projects", items: [
-            { id: uid(), image: "", title: "Project Title", text: "A short description of the project and your role in it." },
-            { id: uid(), image: "", title: "Project Title", text: "A short description of the project and your role in it." },
-            { id: uid(), image: "", title: "Project Title", text: "A short description of the project and your role in it." }
-          ] }),
+        { id: "projects", title: "Projects", bannerTitle: "My Projects", bannerSub: "Click a folder to see the project", bannerImage: "", blocks: [
+          blk("folders", "full", { heading: "Project Folders", items: Array.from({ length: 14 }, function (_, i) { return newFolder(i + 1); }) }),
           blk("gallery", "full", { heading: "Gallery", items: [
             { id: uid(), image: "", caption: "Photo caption" },
             { id: uid(), image: "", caption: "Photo caption" },
@@ -512,6 +535,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
           }, function () { return { image: "", title: "Title", text: "Description" }; }, "Add card", "cards")];
       } },
 
+    folders: { name: "Project folders", hint: "Folders that each open their own project page",
+      make: function () { return { heading: "Project Folders", items: [newFolder(1), newFolder(2), newFolder(3)] }; },
+      render: function (b, page) {
+        return [T("h2", b, "heading", "bh", "Heading", true),
+          Items(b, function (it, i) {
+            var href = "#" + page.id + "/" + it.id;
+            var cover = it.cover ? el("img", { src: it.cover, class: "fcover", alt: "" })
+              : el("div", { class: "fcover fempty" }, el("span", { text: String(i + 1).padStart(2, "0") }));
+            var bodyParts = [T("h3", it, "title", "ftitle", "Folder name", true), T("p", it, "summary", "fsum", "Short description", true)];
+            if (!editing) return el("a", { class: "folder", href: href }, cover, el("div", { class: "fbody" }, bodyParts));
+            return el("div", { class: "folder" }, el("a", { href: href, class: "fcover-link", "aria-label": "Open folder" }, cover),
+              el("div", { class: "fbody" }, bodyParts, el("a", { href: href, class: "mini fopen" }, "Open folder →")));
+          }, function () { return newFolder(b.items.length + 1); }, "Add folder", "folders")];
+      } },
+
     gallery: { name: "Photo gallery", hint: "A grid of pictures with captions",
       make: function () { return { heading: "Gallery", items: [{ id: uid(), image: "", caption: "Caption" }] }; },
       render: function (b) {
@@ -534,7 +572,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   function Block(page, b, i) {
     var def = BLOCKS[b.type];
     if (!def) return null;
-    var inner = def.render(b);
+    var inner = def.render(b, page);
     if (!editing && (inner == null || (Array.isArray(inner) && !inner.some(Boolean)))) return null;
     var box = el("section", { class: "blk blk-" + b.type + " w-" + (b.width || "full") }, inner);
     if (editing) {
@@ -563,8 +601,43 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
   // ---------- Page chrome ----------
   function currentPage() {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id = decodeURIComponent(location.hash.slice(1)).split("/")[0];
     return S.pages.filter(function (p) { return p.id === id; })[0] || S.pages[0];
+  }
+  function currentFolder(page) {
+    var fid = decodeURIComponent(location.hash.slice(1)).split("/")[1];
+    if (!fid) return null;
+    for (var i = 0; i < page.blocks.length; i++) {
+      var b = page.blocks[i];
+      if (b.type !== "folders") continue;
+      for (var j = 0; j < (b.items || []).length; j++) if (b.items[j].id === fid) return b.items[j];
+    }
+    return null;
+  }
+
+  // A single project folder opened as its own page
+  function FolderView(page, f) {
+    f.photos = f.photos || []; f.links = f.links || [];
+    var back = el("a", { href: "#" + page.id, class: "back" }, "← Back to " + (page.title || "projects"));
+    var banner = el("div", { class: "banner", style: f.cover ? 'background-image:linear-gradient(rgba(10,14,22,.5),rgba(10,14,22,.5)),url("' + f.cover + '")' : null },
+      el("div", { class: "banner-in" }, back, T("h1", f, "title", "banner-title", "Project title", true), T("p", f, "summary", "banner-sub", "Short description", true)));
+    var about = el("section", { class: "blk" }, el("div", { class: "imgtext" },
+      el("div", { class: "imgtext-text" }, T("h2", f, "aboutHeading", "bh", "Heading", true), T("div", f, "body", "body", "Describe the project…")),
+      Img(f, "cover", "photo", "Add a cover image for this folder")));
+    var photos = (editing || f.photos.some(function (p) { return p.image; })) ? el("section", { class: "blk" },
+      T("h2", f, "photosHeading", "bh", "Heading", true),
+      Items({ items: f.photos }, function (it) { return el("figure", { class: "gitem" }, Img(it, "image", "gimg", "Add photo"), T("figcaption", it, "caption", "gcap", "Caption", true)); },
+        function () { return { image: "", caption: "Caption" }; }, "Add photo", "gallery")) : null;
+    var links = (editing || f.links.some(function (l) { return l.url; })) ? el("section", { class: "blk" },
+      T("h2", f, "linksHeading", "bh", "Heading", true),
+      Items({ items: f.links }, function (it) {
+        if (!editing) return it.url ? el("a", { class: "cta outline", href: it.url, target: "_blank", rel: "noopener", text: it.label || "Open link" }) : el("span");
+        var inp = el("input", { type: "text", value: it.url || "", placeholder: "https://… (paste a link to the file or page)", id: "lk-" + it.id });
+        inp.addEventListener("input", function () { it.url = inp.value.trim(); save(); });
+        return el("div", { class: "btnrow linkrow" }, T("span", it, "label", "cta outline", "Button text", true), el("label", { class: "urlfield", for: "lk-" + it.id }, "Where the button goes", inp));
+      }, function () { return { label: "Open link", url: "" }; }, "Add link", editing ? "" : "flinks")) : null;
+    return [banner, el("main", { class: "page" }, el("div", { class: "grid" }, about, photos, links),
+      el("div", { class: "folder-back" }, el("a", { href: "#" + page.id, class: "cta outline" }, "← Back to all folders")))];
   }
   function Nav(page) {
     var header;
@@ -695,14 +768,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   function render() {
     applyTheme();
     var page = currentPage();
+    var folder = currentFolder(page);
     document.body.classList.toggle("editing", editing);
-    document.title = (page.title ? page.title + " – " : "") + (S.name || "");
+    document.title = (folder ? folder.title + " – " : page.title ? page.title + " – " : "") + (S.name || "");
     root.replaceChildren();
     append(root, [
       editing ? EditorBar() : (!PUBLISHED ? btn("✎ Back to editing", function () { editing = true; render(); }, "backedit") : null),
       Nav(page),
-      Banner(page),
-      el("main", { class: "page" }, el("div", { class: "grid" }, page.blocks.map(function (b, i) { return Block(page, b, i); })), editing ? AddBlock(page) : null),
+      folder ? FolderView(page, folder) : [Banner(page),
+        el("main", { class: "page" }, el("div", { class: "grid" }, page.blocks.map(function (b, i) { return Block(page, b, i); })), editing ? AddBlock(page) : null)],
       Footer(),
       panel ? Panel() : null
     ]);
