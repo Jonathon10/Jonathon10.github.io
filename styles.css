@@ -476,3 +476,19 @@ main, .footer { position: relative; z-index: 2; }
 }
 .contact .title { margin-bottom: 22px; }
 .contact-sub { position: relative; max-width: 720px; font-size: 18px; color: var(--ink-2); margin-bottom: 44px; }
+.nav-links .nav-li { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; background: #0a66c2; color: #fff; }
+.nav-links .nav-li:hover { background: var(--ink); }
+@media (max-width: 900px) { .nav-links .nav-li { margin: 6px 0 0; justify-content: center; } }
+
+/* ---------- About polaroid: dot portrait + reveal ---------- */
+.pol-photo { position: relative; -webkit-tap-highlight-color: transparent; isolation: isolate; border-radius: 3px; overflow: hidden; background: radial-gradient(70% 60% at 50% 45%, #ffffff, #efe9dc); }
+.pol-photo img { transition: none; }
+.pol-photo.dots-on img { -webkit-clip-path: inset(0 0 100% 0); clip-path: inset(0 0 100% 0); }
+.pol-dots { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; pointer-events: none; }
+.pol-reveal { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; display: none; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85); color: var(--ink); border: 1px solid rgba(21, 20, 15, 0.12); box-shadow: 0 10px 24px -12px rgba(40, 30, 80, 0.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 700 10.5px/1 var(--mono); letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: transform 0.3s var(--ease), background 0.3s; }
+.pol-photo.dots-on .pol-reveal, .pol-photo.revealed .pol-reveal { display: inline-flex; }
+.pol-reveal:hover { transform: translateX(-50%) translateY(-2px); background: #fff; }
+.pr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.18); animation: prPulse 1.8s ease-in-out infinite; }
+@keyframes prPulse { 50% { transform: scale(1.35); } }

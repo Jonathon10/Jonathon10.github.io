@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=polaroid-dots" />
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="importmap">
     {
@@ -58,6 +58,10 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/jonathon-master-128684291/" class="nav-li" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span>LinkedIn</span>
+      </a>
       <a href="assets/Jonathon_Gomes_Master_Resume.pdf" class="nav-cta" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
@@ -119,7 +123,11 @@
           <div class="photo-wrap reveal">
             <div class="polaroid" data-tilt>
               <span class="tape"></span>
-              <img src="assets/jonathon.jpg" alt="Jonathon Gomes Master smiling at a café" />
+              <div class="pol-photo" id="polPhoto">
+                <img src="assets/jonathon-suit-natural.jpg" alt="Jonathon Gomes Master in a black suit and tie" />
+                <canvas class="pol-dots" id="polDots" aria-hidden="true"></canvas>
+                <button class="pol-reveal" id="polReveal" type="button" aria-pressed="false"><span class="pr-dot"></span><span class="pr-label">Reveal</span></button>
+              </div>
               <div class="polaroid-cap">Jonathon · Queens, NY</div>
             </div>
             <div class="sticker s1">Hi! 👋</div>
@@ -424,6 +432,7 @@
   </footer>
 
   <div class="toast" id="toast">Email copied ✓</div>
+  <script src="polaroid-dots.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
