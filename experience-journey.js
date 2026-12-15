@@ -24,7 +24,11 @@
     sign.className = 'jr-sign';
     sign.setAttribute('aria-hidden', 'true');
     const place = card.querySelector('.jr-place').textContent.replace(/, NY$/, '');
-    sign.innerHTML = `<span class="jr-sign-b">${card.querySelector('.jr-bullet').textContent}</span><span><b>${place}</b><small>${card.querySelector('.jr-when').textContent}</small></span>`;
+    const bullet = card.querySelector('.jr-bullet');
+    const mark = bullet.classList.contains('jr-logo')
+      ? `<span class="jr-sign-b ${[...bullet.classList].filter((c) => c.startsWith('jr-logo')).join(' ')}">${bullet.innerHTML}</span>`
+      : `<span class="jr-sign-b">${bullet.textContent}</span>`;
+    sign.innerHTML = `${mark}<span><b>${place}</b><small>${card.querySelector('.jr-when').textContent}</small></span>`;
     s.appendChild(sign);
   });
 
