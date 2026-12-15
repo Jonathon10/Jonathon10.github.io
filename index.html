@@ -28,6 +28,7 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="skills-metro.css?v=1" />
 </head>
 <body class="loading">
   <!-- Loader -->
@@ -163,31 +164,14 @@
         <div class="sign reveal"><span class="bullet" style="--c: var(--mint); --t: var(--ink)">2</span><span class="sign-name">Skill Junction</span><span class="sign-dir">Tech stack</span></div>
         <h2 class="title words">The tools I <em>ride</em> with.</h2>
 
-        <div class="routes reveal">
-          <div class="route-row" style="--c: var(--coral)">
-            <div class="route-name"><span class="bullet" style="--c: var(--coral)">L</span>Languages</div>
-            <div class="stops"><span>Java</span><span>C++</span><span>JavaScript</span><span>HTML &amp; CSS</span></div>
+        <div class="metro reveal" id="metro">
+          <div class="metro-top">
+            <div class="metro-title"><b>The Jonathon Network</b><span>6 lines · 26 stations · 1 central interchange</span></div>
+            <div class="metro-legend" id="metroLegend" aria-label="Skill lines"></div>
           </div>
-          <div class="route-row" style="--c: #61dafb">
-            <div class="route-name"><span class="bullet" style="--c: #61dafb; --t: var(--ink)">F</span>Frameworks</div>
-            <div class="stops"><span>React</span><span>React Native</span><span>Node.js</span><span>Express</span><span>JavaFX</span><span>Vite</span></div>
-          </div>
-          <div class="route-row" style="--c: var(--mint)">
-            <div class="route-name"><span class="bullet" style="--c: var(--mint); --t: var(--ink)">T</span>Tools &amp; APIs</div>
-            <div class="stops"><span>Firebase</span><span>GitHub</span><span>AI APIs</span><span>Blackboard API</span><span>REST APIs</span></div>
-          </div>
-          <div class="route-row" style="--c: var(--lilac-2)">
-            <div class="route-name"><span class="bullet" style="--c: var(--lilac-2); --t: var(--ink)">S</span>Strengths</div>
-            <div class="stops"><span>Clean architecture</span><span>OOP</span><span>User-centered design</span><span>Teamwork</span><span>Leadership</span></div>
-          </div>
-          <div class="route-row" style="--c: var(--coral)">
-            <div class="route-name"><span class="bullet" style="--c: var(--coral)">W</span>Workplace</div>
-            <div class="stops"><span>Team leadership</span><span>Customer service</span><span>Sales &amp; labor tracking</span><span>Food safety</span><span>Front office &amp; intake</span></div>
-          </div>
-          <div class="route-row" style="--c: var(--butter)">
-            <div class="route-name"><span class="bullet" style="--c: var(--butter); --t: var(--ink)">B</span>Spoken</div>
-            <div class="stops"><span>English</span><span>Bangla</span></div>
-          </div>
+          <div class="metro-scroll"><svg id="metroSvg" viewBox="0 0 1200 680" role="img" aria-label="Subway map of Jonathon's skills"></svg></div>
+          <p class="metro-hint">← Swipe the map · tap a station →</p>
+          <div class="metro-tip" id="metroTip" role="status"></div>
         </div>
       </div>
     </section>
@@ -434,5 +418,6 @@
   <div class="toast" id="toast">Email copied ✓</div>
   <script src="polaroid-dots.js"></script>
   <script type="module" src="main.js"></script>
+  <script src="skills-metro.js?v=1"></script>
 </body>
 </html>

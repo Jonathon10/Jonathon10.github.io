@@ -1,0 +1,66 @@
+/* ===== Skills subway map ===== */
+.metro { position: relative; background: #fffdf8; border-radius: 30px; padding: 22px 22px 14px; border: 1px solid rgba(21, 20, 15, 0.08);
+  box-shadow: 0 1px 0 rgba(21, 20, 15, 0.04), 0 40px 80px -40px rgba(90, 60, 0, 0.55); }
+.metro::before { content: ""; position: absolute; inset: 8px; border-radius: 24px; border: 2px dashed rgba(21, 20, 15, 0.08); pointer-events: none; }
+.metro-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin: 4px 6px 10px; }
+.metro-title { display: grid; gap: 2px; }
+.metro-title b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--ink); }
+.metro-title span { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.metro-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.m-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 999px; background: #fff; border: 1px solid rgba(21, 20, 15, 0.1);
+  font: 600 13px/1 var(--body); color: var(--ink); cursor: pointer; transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; }
+.m-chip-b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font: 800 11px/1 var(--display); }
+.m-chip em { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--muted); background: rgba(21, 20, 15, 0.05); padding: 3px 6px; border-radius: 999px; }
+.m-chip:hover, .m-chip.on { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 10px 20px -12px var(--c); }
+
+.metro-scroll { position: relative; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; border-radius: 18px; scrollbar-width: thin; }
+#metroSvg { display: block; width: 100%; height: auto; min-width: 0; font-family: var(--body); }
+.metro-hint { display: none; font: 700 10.5px/1 var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-align: center; margin: 10px 0 2px; }
+
+/* lines */
+.m-casing { fill: none; stroke: #fffdf8; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+.m-track { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1); }
+.m-line, .m-train { transition: opacity 0.35s; }
+.m-stop { fill: #fff; stroke-width: 4; cursor: pointer; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.45s var(--ease); transition-delay: var(--d, 0.5s); outline: none; }
+.m-stop.term { stroke-width: 5; }
+.drawn .m-stop { transform: scale(1); }
+.m-stop:hover, .m-stop:focus-visible { transform: scale(1.35); transition-delay: 0s; fill: #fff7d6; }
+.m-label { font-size: 14.5px; font-weight: 600; fill: #2b2924; paint-order: stroke; stroke: #fffdf8; stroke-width: 6px; stroke-linejoin: round; opacity: 0; transition: opacity 0.6s; transition-delay: var(--d, 0.6s); pointer-events: none; }
+.m-label.strong { font-weight: 800; font-size: 15.5px; }
+.drawn .m-label { opacity: 1; }
+.m-river { font: italic 13px var(--serif, Georgia); fill: rgba(47, 91, 255, 0.45); }
+.m-train { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 2px 3px rgba(21, 20, 15, 0.35)); }
+
+/* interchange + hub */
+.m-inter rect { fill: #fff; stroke: #15140f; stroke-width: 4; }
+.m-inter { cursor: pointer; outline: none; }
+.m-inter:hover rect, .m-inter:focus-visible rect { fill: #fff7d6; }
+.m-hub { cursor: pointer; outline: none; }
+.m-hub-box { fill: #15140f; stroke: #fffdf8; stroke-width: 5; }
+.m-hub-text { font: 800 19px/1 var(--display); letter-spacing: 1.5px; fill: #fff; }
+.m-hub-sub { font: 700 10.5px/1 var(--mono); letter-spacing: 2px; fill: #15140f; paint-order: stroke; stroke: #fffdf8; stroke-width: 5px; }
+.m-hub .m-hub-box { animation: hubPulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hubPulse { 50% { transform: scale(1.04); } }
+
+/* focus one line */
+.focusing .m-line:not(.on), .focusing .m-train:not(.on) { opacity: 0.12; }
+.focusing .m-line.on .m-track { stroke-width: 13; }
+
+/* tooltip */
+.metro-tip { position: absolute; z-index: 5; left: 0; top: 0; transform: translate(-50%, calc(-100% - 14px)) scale(0.96); min-width: 190px; max-width: 260px;
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: #15140f; color: #fff; pointer-events: none;
+  box-shadow: 0 20px 40px -16px rgba(21, 20, 15, 0.6); opacity: 0; transition: opacity 0.2s, transform 0.25s var(--ease); }
+.metro-tip.show { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
+.metro-tip::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #15140f; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.mt-line { justify-self: start; font: 700 9.5px/1 var(--mono); letter-spacing: 1.2px; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; background: var(--c); color: #fff; }
+.metro-tip b { font: 800 18px/1.1 var(--display); letter-spacing: -0.01em; }
+.mt-used { font-size: 12.5px; color: #cfc9bc; }
+.mt-used::before { content: "Used in · "; color: #8d877a; }
+
+@media (max-width: 900px) {
+  .metro { padding: 16px 12px 10px; border-radius: 24px; }
+  #metroSvg { min-width: 860px; }
+  .metro-hint { display: block; }
+  .m-chip { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .m-track { transition: none; } .m-stop, .m-label { transition: none; } }
