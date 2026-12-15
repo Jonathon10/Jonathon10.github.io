@@ -29,6 +29,7 @@
     }
   </script>
   <link rel="stylesheet" href="skills-metro.css?v=1" />
+  <link rel="stylesheet" href="experience-journey.css?v=2" />
 </head>
 <body class="loading">
   <!-- Loader -->
@@ -314,36 +315,87 @@
         <div class="sign reveal"><span class="bullet" style="--c: var(--butter); --t: var(--ink)">4</span><span class="sign-name">Career Line</span><span class="sign-dir">Experience &amp; education</span></div>
         <h2 class="title words">Where I've <em>been</em>.</h2>
 
-        <div class="board reveal" id="board">
-          <div class="board-head">
-            <span class="board-title">Departures <small>· Career Line</small></span>
-            <span class="board-clock">NYC <b id="clock">--:--</b></span>
+        <div class="journey reveal" id="journey">
+          <div class="jr-head">
+            <span class="jr-live"><i></i>Career Line · now boarding</span>
+            <span class="jr-next">Next stop: <b>your team</b></span>
+            <span class="jr-clock">NYC <b id="clock">--:--</b></span>
           </div>
-          <div class="board-cols"><span>Period</span><span>Destination</span><span>Status</span></div>
-          <div class="board-row">
-            <span class="flap" data-text="2025-NOW">2025-NOW</span>
-            <span class="flap" data-text="MANAGER · MCDONALD'S">MANAGER · MCDONALD'S</span>
-            <span class="flap status go" data-text="PROMOTED">PROMOTED</span>
-            <p class="board-detail">Queens Village, NY — Promoted to Manager within one year. Oversee shift operations, crew performance and food-safety standards; track sales, labor costs and performance metrics.</p>
+
+          <div class="jr-body" id="jrBody">
+            <div class="jr-track" aria-hidden="true"><span class="jr-fill" id="jrFill"></span></div>
+            <div class="jr-train" id="jrTrain" aria-hidden="true"><i></i></div>
+
+            <ol class="jr-stops">
+              <li class="jr-stop" style="--c: #ff5a36" data-stop>
+                <span class="jr-dot"></span><span class="jr-arrow"></span>
+                <article class="jr-card">
+                  <span class="jr-num" aria-hidden="true">01</span>
+                  <div class="jr-top"><span class="jr-bullet">M</span><span class="jr-when">Mar 2025 — Now</span><span class="jr-status go">● Promoted</span></div>
+                  <p class="jr-place">Queens Village, NY</p>
+                  <h3 class="jr-role">Manager</h3>
+                  <p class="jr-org">McDonald's</p>
+                  <div class="jr-promo"><span>Crew</span><div class="jr-bar"><i></i></div><span>Manager</span><em>Promoted in under 1 year</em></div>
+                  <p class="jr-tenure">On the line <b data-since="2025-3">—</b></p>
+                  <ul class="jr-points">
+                    <li>Run shift operations, crew performance and food-safety standards.</li>
+                    <li>Track sales, labor costs and performance metrics to drive efficiency.</li>
+                    <li>Resolve customer concerns on the spot, under rush-hour pressure.</li>
+                  </ul>
+                  <div class="jr-skills"><span>Leadership</span><span>Operations</span><span>Metrics</span><span>Food safety</span></div>
+                </article>
+              </li>
+
+              <li class="jr-stop" style="--c: #2f5bff" data-stop>
+                <span class="jr-dot"></span><span class="jr-arrow"></span>
+                <article class="jr-card">
+                  <span class="jr-num" aria-hidden="true">02</span>
+                  <div class="jr-top"><span class="jr-bullet">Z</span><span class="jr-when">Feb 2024 — Feb 2025</span><span class="jr-status">Completed</span></div>
+                  <p class="jr-place">Grand Central Terminal, NY</p>
+                  <h3 class="jr-role">Associate</h3>
+                  <p class="jr-org">Zaro's Bakery</p>
+                  <ul class="jr-points">
+                    <li>Front-counter service in one of NYC's busiest transit hubs.</li>
+                    <li>Handled payments and prepared food orders to company standards.</li>
+                  </ul>
+                  <div class="jr-skills"><span>Customer service</span><span>Speed</span><span>Payments</span></div>
+                </article>
+              </li>
+
+              <li class="jr-stop" style="--c: #12a150" data-stop>
+                <span class="jr-dot"></span><span class="jr-arrow"></span>
+                <article class="jr-card">
+                  <span class="jr-num" aria-hidden="true">03</span>
+                  <div class="jr-top"><span class="jr-bullet">C</span><span class="jr-when">Feb — Jun 2024</span><span class="jr-status">Completed</span></div>
+                  <p class="jr-place">Jamaica, NY</p>
+                  <h3 class="jr-role">Intern</h3>
+                  <p class="jr-org">Common Point Queens</p>
+                  <ul class="jr-points">
+                    <li>Managed front-office operations, client intake and records.</li>
+                    <li>Ran service registrations through email and Google Drive.</li>
+                  </ul>
+                  <div class="jr-skills"><span>Front office</span><span>Records</span><span>Google Drive</span></div>
+                </article>
+              </li>
+
+              <li class="jr-stop" style="--c: #8b5cf6" data-stop>
+                <span class="jr-dot"></span><span class="jr-arrow"></span>
+                <article class="jr-card">
+                  <span class="jr-num" aria-hidden="true">04</span>
+                  <div class="jr-top"><span class="jr-bullet">S</span><span class="jr-when">Ongoing</span><span class="jr-status go">● Active</span></div>
+                  <p class="jr-place">Jackson Heights, NY</p>
+                  <h3 class="jr-role">Volunteer</h3>
+                  <p class="jr-org">St. Joan of Arc Church</p>
+                  <ul class="jr-points">
+                    <li>Organize fundraisers and community fairs for parish initiatives.</li>
+                    <li>Welcome visitors and members and keep the space friendly.</li>
+                  </ul>
+                  <div class="jr-skills"><span>Community</span><span>Events</span><span>Teamwork</span></div>
+                </article>
+              </li>
+            </ol>
           </div>
-          <div class="board-row">
-            <span class="flap" data-text="2024-2025">2024-2025</span>
-            <span class="flap" data-text="ASSOCIATE · ZARO'S">ASSOCIATE · ZARO'S</span>
-            <span class="flap status" data-text="ARRIVED">ARRIVED</span>
-            <p class="board-detail">Zaro's Bakery, Grand Central Terminal — Front-counter service, payments and food prep at one of NYC's busiest transit hubs.</p>
-          </div>
-          <div class="board-row">
-            <span class="flap" data-text="FEB-JUN 24">FEB-JUN 24</span>
-            <span class="flap" data-text="INTERN · COMMON POINT">INTERN · COMMON POINT</span>
-            <span class="flap status" data-text="ARRIVED">ARRIVED</span>
-            <p class="board-detail">Common Point Queens, Jamaica, NY — Managed front-office operations, client intake and records; ran service registrations via email and Google Drive.</p>
-          </div>
-          <div class="board-row">
-            <span class="flap" data-text="ONGOING">ONGOING</span>
-            <span class="flap" data-text="VOLUNTEER · ST. JOAN">VOLUNTEER · ST. JOAN</span>
-            <span class="flap status go" data-text="ON TIME">ON TIME</span>
-            <p class="board-detail">St. Joan of Arc Church, Jackson Heights — Organize fundraisers and community fairs; welcome visitors and members.</p>
-          </div>
+          <div class="jr-end"><span>Next stop: your team</span></div>
         </div>
 
         <div class="edu">
@@ -418,6 +470,7 @@
   <div class="toast" id="toast">Email copied ✓</div>
   <script src="polaroid-dots.js"></script>
   <script type="module" src="main.js"></script>
+  <script src="experience-journey.js?v=2"></script>
   <script src="skills-metro.js?v=1"></script>
 </body>
 </html>
