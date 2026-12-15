@@ -492,3 +492,15 @@ main, .footer { position: relative; z-index: 2; }
 .pol-reveal:hover { transform: translateX(-50%) translateY(-2px); background: #fff; }
 .pr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.18); animation: prPulse 1.8s ease-in-out infinite; }
 @keyframes prPulse { 50% { transform: scale(1.35); } }
+
+/* ---------- tighter spacing between sections ---------- */
+.panel { padding: 90px 0; }
+.interlude { height: auto; min-height: 0; padding: 70px 0; }
+.title { margin-bottom: 44px; }
+@media (max-width: 900px) {
+  .panel { padding: 60px 0; margin: 8px; }
+  .interlude { padding: 44px 0; }
+  .inter-big { margin: 6px 0 10px; }
+  .title { margin-bottom: 30px; }
+  .sign { margin-bottom: 18px; }
+}
