@@ -188,14 +188,12 @@ function frame() {
 requestAnimationFrame(frame);
 
 /* ---------- Reveal on scroll ---------- */
-$$('.stops').forEach((row) => $$('span', row).forEach((s, i) => s.style.setProperty('--i', i)));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
     io.unobserve(e.target);
     $$('[data-count]', e.target).forEach(countUp);
-    if (e.target.id === 'board') runBoard();
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 $$('.reveal, .words, #habitMock').forEach((el) => {
@@ -215,36 +213,7 @@ function countUp(el) {
   requestAnimationFrame(f);
 }
 
-/* ---------- Split-flap departures board ---------- */
-const POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-function flap(el, delay) {
-  const text = el.dataset.text;
-  el.setAttribute('aria-label', text);
-  el.textContent = '';
-  [...text].forEach((final, i) => {
-    const s = document.createElement('span');
-    s.className = 'ch';
-    s.setAttribute('aria-hidden', 'true');
-    s.textContent = ' ';
-    el.appendChild(s);
-    const show = () => { s.textContent = final === ' ' ? ' ' : final; };
-    if (reduced) return show();
-    let n = 0;
-    const max = 8 + i * 2;
-    setTimeout(() => {
-      const iv = setInterval(() => {
-        if (++n >= max) { show(); clearInterval(iv); }
-        else s.textContent = POOL[(Math.random() * POOL.length) | 0];
-      }, 42);
-    }, delay);
-  });
-}
-let boardRan = false;
-function runBoard() {
-  if (boardRan) return;
-  boardRan = true;
-  $$('.board-row').forEach((row, r) => $$('.flap', row).forEach((el) => flap(el, r * 220)));
-}
+/* ---------- NYC clock ---------- */
 function tickClock() {
   $('#clock').textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' });
 }
@@ -280,7 +249,7 @@ if (finePointer && !reduced) {
     cursor.style.transform = `translate(${cx}px, ${cy}px)`;
     requestAnimationFrame(follow);
   })();
-  document.addEventListener('pointerover', (e) => cursor.classList.toggle('hover', !!e.target.closest('a, button, .bullet, .stops span')));
+  document.addEventListener('pointerover', (e) => cursor.classList.toggle('hover', !!e.target.closest('a, button, .bullet, .m-stop')));
 }
 
 /* ---------- Terminal animation ---------- */

@@ -6,9 +6,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export function initScene(canvas) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BG = new THREE.Color('#f3efe6');
+  // lite mode for phones / low-power devices: fewer pixels, cheaper shadows, simpler shapes
+  const lite = window.innerWidth <= 820 || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lite, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -26,7 +28,7 @@ export function initScene(canvas) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0xe9dcc4, 1.7));
   const sun = new THREE.DirectionalLight(0xfff6e8, 2.4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 });
   sun.shadow.bias = -0.0004;
   scene.add(sun, sun.target);
@@ -63,7 +65,7 @@ export function initScene(canvas) {
     }
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
     const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 900, L.main ? 0.24 : 0.15, 18, false),
+      new THREE.TubeGeometry(curve, lite ? 420 : 900, L.main ? 0.24 : 0.15, lite ? 10 : 18, false),
       new THREE.MeshStandardMaterial({ color: L.color, roughness: 0.32, metalness: 0.05 })
     );
     tube.castShadow = true;
@@ -134,7 +136,7 @@ export function initScene(canvas) {
     new THREE.TorusKnotGeometry(0.4, 0.14, 120, 16),
   ];
   const toys = [];
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < (lite ? 22 : 46); i++) {
     const m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshStandardMaterial({ color: pastel[i % pastel.length], roughness: 0.45 }));
     const side = i % 2 ? 1 : -1;
     m.position.set(side * (6 + Math.random() * 8), 0.4 + Math.random() * 3.6, 14 - Math.random() * 190);
