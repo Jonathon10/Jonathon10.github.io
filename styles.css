@@ -470,3 +470,6 @@ main, .footer { position: relative; z-index: 2; }
 /* "My part" line on team projects */
 .p-role { margin: -2px 0 12px; padding: 10px 12px; border-radius: 12px; background: #d6f3e2; color: #0b4d2c; font-size: 14px; line-height: 1.45; }
 .p-role b { color: #0b4d2c; }
+
+/* keep the About photo in its 4:5 polaroid shape (the img's width/height attributes are only for load-time layout) */
+.polaroid .pol-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
