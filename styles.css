@@ -481,3 +481,18 @@ main, .footer { position: relative; z-index: 2; }
 .p-live:hover { background: var(--coral) !important; border-color: var(--coral) !important; color: #fff !important; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.6); animation: liveDot 1.8s infinite; }
 @keyframes liveDot { 70% { box-shadow: 0 0 0 7px rgba(61, 220, 151, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0); } }
+
+/* ===== Color polish: same bright palette, easier-to-read text ===== */
+:root { --coral-ink: #c72e0c; --coral-deep: #d6360f; }
+em, .inter-kicker, .r-line.total { color: var(--coral-ink); }
+.panel { --em: var(--coral-ink); }
+.p-cobalt { --em: var(--butter); }
+.p-butter, .p-lilac { --em: var(--cobalt); }
+/* Experience panel: dark italic word with a butter highlighter stroke pops on coral */
+.p-coral { --em: var(--ink); }
+.p-coral em { background: linear-gradient(transparent 58%, var(--butter) 58%, var(--butter) 92%, transparent 92%); padding: 0 0.12em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* white text sits on a deeper coral so it stays crisp */
+.nav-links .nav-cta, .ticket-head { background: var(--coral-deep); }
+.nav-links .nav-cta:hover { background: var(--ink); }
+/* company names: a touch deeper than the line color so they read on white */
+.jr-card .jr-org, .jr-stop .jr-org { filter: none; color: color-mix(in srgb, var(--c) 72%, #14131a); }
